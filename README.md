@@ -2,7 +2,7 @@
 
 **Quantum circuit simulation and quantum algorithms for chemistry, in Julia — with a bridge to Qiskit and IBM quantum computers.**
 
-© MolKet 2023–2026, Taha Selim and Alain Chancé, MIT License · Updated and maintained by Taha Selim · [www.molket.io](https://www.molket.io/)
+© MolKet 2023–2026, MIT License · Updated and maintained by Taha Selim · [www.molket.io](https://www.molket.io/)
 
 ---
 
