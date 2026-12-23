@@ -1,0 +1,12 @@
+Manifest.toml
+*.jl.cov
+*.jl.mem
+.ipynb_checkpoints/
+.DS_Store
+*.swp
+__pycache__/
+shots_per_basis_state_*.png
+examples/model*.jld2
+!examples/model_400_to_1800_0.jld2
+lib_potential/HeCO2potv2_*
+docs/build/

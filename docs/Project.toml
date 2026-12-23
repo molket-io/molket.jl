@@ -1,0 +1,6 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+MolKet = "0376fddc-2a26-40c4-812e-1ddc40df652b"
+
+[sources]
+MolKet = {path = ".."}

@@ -5,6 +5,8 @@ module MK_neural_surrogates
 # www.molket.io
 #
 # Author: Alain Chancé June 2024
+# Updated and maintained by: Taha Selim, Nov 2026 (comments only; requires Flux,
+#   Surrogates, JLD2, Distances, Zygote — not dependencies of MolKet itself)
 #
 # Build neural surrogate function that predicts the wavefunction for a given omega and save neural model state
 #
@@ -71,6 +73,7 @@ import Zygote
 # https://github.com/FluxML/Flux.jl/blob/master/src/train.jl
 #----------------------------------------------------------------
 function train1!(loss, model, data, opt; cb = nothing)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
   isnothing(cb) || error("""train! does not support callback functions.
                             For more control use a loop with `gradient` and `update!`.""")
   for (i,d) in enumerate(data)
@@ -118,6 +121,7 @@ end
 # https://fluxml.ai/Flux.jl/stable/models/losses/#Flux.Losses.mse
 #---------------------------------------------------------------------------------------------------------------------
 function build_surrogate(x, y; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     # Retrieve parameters from param data structure
     verbose1 = param.verbose1
@@ -247,6 +251,7 @@ end
 # Define print_surrogate() that prints the wavefunctions computed by the neural surrogate and for the training 
 #--------------------------------------------------------------------------------------------------------------
 function print_surrogate(model, x, y; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     # Retrieve parameters from param data structure
     verbose1 = param.verbose1
@@ -287,6 +292,7 @@ end
 # Define run_surrogate() that trains a model and plots wavefunction and surrogate
 #---------------------------------------------------------------------------------
 function run_surrogate(; param::Param=param, npoints=175, qnum=[0, 1, 2, 3], n=0, omega=1200.0, shift=0.7, grad=0.1, show::Bool=true, save_png::Bool=true, build::Bool=true, verbose1::Bool=false)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     f = param.f
     

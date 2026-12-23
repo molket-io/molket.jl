@@ -1,0 +1,26 @@
+CO2 symmetric stretch, j = 0   (energies in cm^-1)
+
+ v   E sinc-DVR  E VQE ideal      diff
+--------------------------------------
+ 0      673.037      673.037    0.0000
+ 1     2019.111     2019.111    0.0000
+ 2     3365.185     3365.185    0.0000
+
+Transition frequencies v=0 -> v (cm^-1)
+ v     sinc-DVR    VQE ideal
+----------------------------
+ 1     1346.074     1346.074
+ 2     2692.148     2692.148
+
+Paper (nu1): harmonic CCSD(T) 1346.1 cm^-1, experiment 1333.0 cm^-1
+
+Overlap |<chi_v(VQE)|chi_v(DVR)>|: 1.000000  1.000000  1.000000
+
+Transition matrix elements <v|Q|v'> (VQE circuits):
+   0.00000   0.21151   0.00000
+   0.21151   0.00000   0.29912
+   0.00000   0.29912   0.00000
+sinc-DVR:
+   0.00000   0.21151   0.00000
+   0.21151   0.00000   0.29912
+   0.00000   0.29912   0.00000

@@ -6,6 +6,8 @@ module MK_neural_surrogates
 #
 # Author: Alain Chancé 
 # December 2024
+# Updated and maintained by: Taha Selim, Nov 2026 (comments only; requires Flux,
+#   Surrogates, JLD2, Distances, Zygote — not dependencies of MolKet itself)
 #
 # Create and train a Radial Basis Function (RBF) neural network surrogate function for the 1D plot of a potential.
 #
@@ -76,15 +78,18 @@ end
 
 # Define Radial Basis Function (RBF)
 function rbf(x, c, σ)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     return exp.(-sum((x .- c).^2) / (2σ^2))
 end
 
 function (l::RBFLayer)(x)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     h = [rbf(x, l.centers[:, i], l.σ) for i in 1:size(l.centers, 2)]
     return h
 end
 
 function (net::RBFNet)(x)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     # Apply the RBF layer and then the Dense layer
     rbf_output = net.rbf_layer(x)
     return net.weights(rbf_output)
@@ -92,6 +97,7 @@ end
 
 # Loss function
 function loss_fn(model, x, y)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     y_pred = model(x)
     return Flux.mse(y_pred, y)
 end
@@ -108,6 +114,7 @@ import Zygote
 # https://github.com/FluxML/Flux.jl/blob/master/src/train.jl
 #----------------------------------------------------------------
 function train1!(loss, model, data, opt; cb = nothing)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
   isnothing(cb) || error("""train! does not support callback functions.
                             For more control use a loop with `gradient` and `update!`.""")
   for (i,d) in enumerate(data)
@@ -143,6 +150,7 @@ end
 # https://fluxml.ai/Flux.jl/stable/models/losses/#Flux.Losses.mse
 #------------------------------------------------------------------------------------------------------------------------
 function build_RBF_1D(x, y; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     # Retrieve parameters from param data structure
     verbose1 = param.verbose1
@@ -335,6 +343,7 @@ end
 # multiquadricRadial(c = 1.0) = RadialFunction(1, z -> sqrt((c * norm(z))^2 + 1))
 #------------------------------------------------------------------------------------------------------------------------
 function build_RBF_2D(; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     
     # Retrieve parameters from param data structure
     verbose1 = param.verbose1
@@ -533,6 +542,7 @@ end
 # https://fluxml.ai/Flux.jl/stable/models/losses/#Flux.Losses.mse
 #-----------------------------------------------------------------------------------------------------------------------------
 function build_surrogate(; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     # Retrieve parameters from param data structure
     potential = param.potential
@@ -618,6 +628,7 @@ end
 # Define load_surrogate() which loads a Radial Basis Function (RBF) neural network surrogate function for function potential
 #----------------------------------------------------------------------------------------------------------------------------
 function load_surrogate(; param::Param=param)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
 
     # Retrieve parameters from param data structure
     verbose1 = param.verbose1
@@ -658,6 +669,7 @@ end
 #---------------------------------------------------------------------------------
 function run_surrogate(; param::Param=param, n_samples::Int64=50, R=collect(4.0:0.1:6.0), Q=0.0, theta=[0.0], phi=[0.0], 
         grad=0.1, show::Bool=true, build::Bool=true, verbose1::Bool=false)
+    # Author: Alain Chancé (2024). Updated and maintained by: Taha Selim, Nov 2026
     
     # Set up parameter data structure
     param.verbose1 = verbose1
